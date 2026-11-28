@@ -19,7 +19,7 @@ function Home() {
         </h2>
 
         <p className="home-description">
-          I turn ideas into clean, responsive web experiences. I care about the details that make a product feel effortless to use.
+          I build responsive and user-friendly web applications using modern web technologies.
         </p>
 
         <div className="home-buttons">
@@ -35,6 +35,11 @@ function Home() {
         </div>
 
         <div className="hero-meta"><span className="availability-dot" /> Open to internship opportunities</div>
+
+        <div className="hero-socials" aria-label="Social profiles">
+          <a href="https://github.com/Aslam123-git/" target="_blank" rel="noreferrer" aria-label="GitHub profile">GH <span>↗</span></a>
+          <a href="https://www.linkedin.com/in/muhammad-aslam-58b453328" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">in <span>↗</span></a>
+        </div>
 
       </div>
 

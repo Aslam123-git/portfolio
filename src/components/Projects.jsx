@@ -41,6 +41,21 @@ function Projects() {
   const filters = ["All", "React", "JavaScript"];
   const visibleProjects = projects.filter((project) => filter === "All" || project.technologies.includes(filter));
 
+  function handleTilt(event) {
+    if (window.matchMedia("(hover: none)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const card = event.currentTarget;
+    const bounds = card.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    card.style.setProperty("--tilt-x", `${x * 3}deg`);
+    card.style.setProperty("--tilt-y", `${y * -3}deg`);
+  }
+
+  function resetTilt(event) {
+    event.currentTarget.style.setProperty("--tilt-x", "0deg");
+    event.currentTarget.style.setProperty("--tilt-y", "0deg");
+  }
+
   return (
     <section id="projects" className="section">
 
@@ -59,7 +74,7 @@ function Projects() {
 
         {visibleProjects.map((project, index) => (
 
-          <article className="project-card" key={project.title} style={{ "--card-index": index }}>
+          <article className="project-card" key={project.title} style={{ "--card-index": index }} onPointerMove={handleTilt} onPointerLeave={resetTilt}>
 
             <div className="project-image">
               <span>{project.title} · Selected work</span>

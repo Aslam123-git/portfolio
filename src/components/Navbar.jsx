@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-function Navbar() {
+function Navbar({ theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("home");
 
@@ -35,6 +35,10 @@ function Navbar() {
 
       <a href="#contact" className="nav-button">Let's talk <span aria-hidden="true">↗</span>
       </a>
+
+      <button type="button" className="theme-toggle" onClick={onToggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
+        <span aria-hidden="true">{theme === "dark" ? "☼" : "☾"}</span>
+      </button>
 
       <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
         {menuOpen ? "Close" : "Menu"}

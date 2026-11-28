@@ -32,9 +32,14 @@ function Contact() {
 
       <div className="contact-container">
 
-        <button className="copy-button" type="button" data-copied={copied} onClick={copyEmail} aria-label="Copy email address">
+        <a href={`mailto:${email}`}>
           <span>Email</span>
-          {copied ? "Copied to clipboard ✓" : email}
+          {email}
+        </a>
+
+        <button className="copy-button" type="button" data-copied={copied} onClick={copyEmail} aria-label="Copy email address">
+          <span>{copied ? "Copied" : "Quick action"}</span>
+          {copied ? "Copied to clipboard ✓" : "Copy email ↗"}
         </button>
 
         <a

@@ -1,14 +1,14 @@
 const skills = [
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "React.js",
-  "Bootstrap",
-  "Tailwind CSS",
-  "Git",
-  "GitHub",
-  "REST APIs",
-  "Python"
+  ["HTML", "5"],
+  ["CSS", "#"],
+  ["JavaScript", "JS"],
+  ["React.js", "⚛"],
+  ["Bootstrap", "B"],
+  ["Tailwind CSS", "≈"],
+  ["Git", "⑂"],
+  ["GitHub", "GH"],
+  ["REST APIs", "{}"],
+  ["Python", "Py"]
 ];
 
 function Skills() {
@@ -25,9 +25,10 @@ function Skills() {
 
       <div className="skills-container">
 
-        {skills.map((skill) => (
+        {skills.map(([skill, icon]) => (
           <div className="skill-card" key={skill}>
-            {skill}
+            <span className="skill-icon" aria-hidden="true">{icon}</span>
+            <span>{skill}</span>
           </div>
         ))}
 
