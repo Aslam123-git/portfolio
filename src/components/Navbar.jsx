@@ -1,24 +1,44 @@
+import { useEffect, useState } from "react";
+
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState("home");
+
+  useEffect(() => {
+    const sections = document.querySelectorAll("main section[id]");
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActive(visible.target.id);
+    }, { rootMargin: "-20% 0px -60% 0px", threshold: [0, 0.2, 0.5] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <nav className="navbar">
 
-      <div className="logo">
+      <a href="#home" className="logo" onClick={closeMenu}>
         Muhammad<span> Aslam</span>.
-      </div>
-
-      <div className="nav-links">
-
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-
-      </div>
-
-      <a href="#contact" className="nav-button">
-        Contact
       </a>
+
+      <div className={`nav-links${menuOpen ? " open" : ""}`}>
+
+        {["home", "about", "skills", "projects", "contact"].map((section) => (
+          <a key={section} href={`#${section}`} onClick={closeMenu} className={active === section ? "active" : ""}>
+            {section[0].toUpperCase() + section.slice(1)}
+          </a>
+        ))}
+
+      </div>
+
+      <a href="#contact" className="nav-button">Let's talk <span aria-hidden="true">↗</span>
+      </a>
+
+      <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+        {menuOpen ? "Close" : "Menu"}
+      </button>
 
     </nav>
   );

@@ -1,11 +1,12 @@
+import { useState } from "react";
+
 const projects = [
   {
     title: "Amazon Clone",
     description:
       "A responsive e-commerce frontend inspired by Amazon, built with HTML and CSS.",
     technologies: ["HTML", "CSS", "JavaScript", "React"],
-    github: "http://github.com/Aslam123-git/Amazone-clone",
-    live: "YOUR_LIVE_LINK",
+    github: "https://github.com/Aslam123-git/Amazone-clone",
   },
 
   {
@@ -22,8 +23,7 @@ const projects = [
     description:
       "An interactive browser game built with JavaScript featuring dynamic gameplay and score tracking.",
     technologies: ["HTML", "CSS", "JavaScript", "React"],
-    github: "http://github.com/Aslam123-git/Rock-Paper-Scissors",
-    live: "YOUR_LIVE_LINK",
+    github: "https://github.com/Aslam123-git/Rock-Paper-Scissors",
   },
 
   {
@@ -37,6 +37,10 @@ const projects = [
 ];
 
 function Projects() {
+  const [filter, setFilter] = useState("All");
+  const filters = ["All", "React", "JavaScript"];
+  const visibleProjects = projects.filter((project) => filter === "All" || project.technologies.includes(filter));
+
   return (
     <section id="projects" className="section">
 
@@ -45,19 +49,25 @@ function Projects() {
         <h2>Projects</h2>
       </div>
 
+      <div className="project-filters" role="group" aria-label="Filter projects">
+        {filters.map((item) => (
+          <button type="button" key={item} className={filter === item ? "filter-button active" : "filter-button"} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>
+        ))}
+      </div>
+
       <div className="projects-container">
 
-        {projects.map((project) => (
+        {visibleProjects.map((project, index) => (
 
-          <div className="project-card" key={project.title}>
+          <article className="project-card" key={project.title} style={{ "--card-index": index }}>
 
             <div className="project-image">
-              <span>Project Preview</span>
+              <span>{project.title} · Selected work</span>
             </div>
 
             <div className="project-content">
 
-              <h3>{project.title}</h3>
+              <div className="project-title-row"><h3>{project.title}</h3><span className="project-arrow" aria-hidden="true">↗</span></div>
 
               <p>{project.description}</p>
 
@@ -81,19 +91,13 @@ function Projects() {
                   GitHub ↗
                 </a>
 
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Live Demo ↗
-                </a>
+                {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer">Live Demo ↗</a>}
 
               </div>
 
             </div>
 
-          </div>
+          </article>
 
         ))}
 

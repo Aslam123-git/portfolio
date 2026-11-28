@@ -8,8 +8,36 @@ import Contact from "./components/Contact";
 import "./App.css";
 
 function App() {
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      document.documentElement.style.setProperty("--scroll", `${scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0}%`);
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".section-heading, .about-text, .about-info, .skills-container, .project-card, .contact-description, .contact-container").forEach((element) => {
+      element.classList.add("reveal");
+      observer.observe(element);
+    });
+
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <>
+      <div className="scroll-progress" aria-hidden="true" />
       <Navbar />
 
       <main>
@@ -21,10 +49,12 @@ function App() {
       </main>
 
       <footer>
-        <p>© 2026 Muhammad Aslam. All Rights Reserved.</p>
+        <p>© {new Date().getFullYear()} Muhammad Aslam</p>
+        <a href="#home">Back to top ↑</a>
       </footer>
     </>
   );
 }
 
 export default App;
+import { useEffect } from "react";

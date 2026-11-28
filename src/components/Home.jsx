@@ -19,27 +19,29 @@ function Home() {
         </h2>
 
         <p className="home-description">
-          I build responsive and user-friendly web
-          applications using modern web technologies.
+          I turn ideas into clean, responsive web experiences. I care about the details that make a product feel effortless to use.
         </p>
 
         <div className="home-buttons">
 
           <a href="#projects" className="primary-button">
-            View Projects
+            Explore my work <span aria-hidden="true">↘</span>
           </a>
 
           <a href="#contact" className="secondary-button">
-            Contact Me
+            Get in touch <span aria-hidden="true">↗</span>
           </a>
 
         </div>
+
+        <div className="hero-meta"><span className="availability-dot" /> Open to internship opportunities</div>
 
       </div>
 
       <div className="home-image">
 
         <img src={profileImage} alt="Muhammad Aslam" />
+        <span className="image-tag">Building for the web ↗</span>
 
       </div>
 

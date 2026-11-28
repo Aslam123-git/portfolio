@@ -1,4 +1,19 @@
+import { useState } from "react";
+
 function Contact() {
+  const [copied, setCopied] = useState(false);
+  const email = "aslamarzu6636@gmail.com";
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  }
+
   return (
     <section id="contact" className="section contact">
 
@@ -17,11 +32,10 @@ function Contact() {
 
       <div className="contact-container">
 
-        <a href="mailto:aslamarzu6636@gmail.com">
+        <button className="copy-button" type="button" data-copied={copied} onClick={copyEmail} aria-label="Copy email address">
           <span>Email</span>
-          aslamarzu6636@gmail.com
-          
-        </a>
+          {copied ? "Copied to clipboard ✓" : email}
+        </button>
 
         <a
           href="https://github.com/Aslam123-git/"
